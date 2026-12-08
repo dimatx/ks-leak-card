@@ -1,0 +1,11 @@
+# Changelog
+
+## [0.4.3](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.3)
+
+- Added a preview and clearer installation, sizing, and sensor setup instructions.
+- No change to card behavior or Kiosk Satellite requirements.
+
+## [0.4.2](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.2)
+
+- First public release. Select up to 16 Home Assistant leak sensors directly, with optional short names and no helper required.
+- Added compact and two-row layouts, leak and unavailable-sensor alerts, and tap-to-details for alerts only.
