@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "ks-leak-card",
+  "name": "Leak",
+  "icon": "icon.png",
+  "version": "0.4.2",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.3",
+  "description": "A read-only, three-state leak status card for native dashboards.",
+  "author": "dimatx",
+  "license": "MIT",
+  "capabilities": ["dashboard.card"],
+  "settings": [],
+  "dashboard": {
+    "cards": [
+      {
+        "key": "leak-status",
+        "name": "Leak",
+        "description": "Shows whether all sensors are dry, a leak is detected, or coverage is incomplete.",
+        "icon": "mdi:water-alert",
+        "group": "information",
+        "template": "cards/leak-status.json",
+        "size": {"columns": 12, "rows": 2},
+        "settings": [
+          {"key": "entities", "type": "entities", "name": "Leak sensors", "domains": ["binary_sensor"]}
+        ]
+      }
+    ]
+  }
+}

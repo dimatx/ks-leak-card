@@ -1,0 +1,85 @@
+{
+  "type": "stack",
+  "tap": {"action": "none"},
+  "children": [
+    {
+      "type": "repeat",
+      "position": {"left": 0, "top": 0, "right": 0, "bottom": 0},
+      "direction": "row",
+      "fill": true,
+      "as": "readings",
+      "items": "=[[state(config.entities[0].entity) ?? (config.entities[0] ? 'unknown' : 'off'), state(config.entities[1].entity) ?? (config.entities[1] ? 'unknown' : 'off'), state(config.entities[2].entity) ?? (config.entities[2] ? 'unknown' : 'off'), state(config.entities[3].entity) ?? (config.entities[3] ? 'unknown' : 'off'), state(config.entities[4].entity) ?? (config.entities[4] ? 'unknown' : 'off'), state(config.entities[5].entity) ?? (config.entities[5] ? 'unknown' : 'off'), state(config.entities[6].entity) ?? (config.entities[6] ? 'unknown' : 'off'), state(config.entities[7].entity) ?? (config.entities[7] ? 'unknown' : 'off'), state(config.entities[8].entity) ?? (config.entities[8] ? 'unknown' : 'off'), state(config.entities[9].entity) ?? (config.entities[9] ? 'unknown' : 'off'), state(config.entities[10].entity) ?? (config.entities[10] ? 'unknown' : 'off'), state(config.entities[11].entity) ?? (config.entities[11] ? 'unknown' : 'off'), state(config.entities[12].entity) ?? (config.entities[12] ? 'unknown' : 'off'), state(config.entities[13].entity) ?? (config.entities[13] ? 'unknown' : 'off'), state(config.entities[14].entity) ?? (config.entities[14] ? 'unknown' : 'off'), state(config.entities[15].entity) ?? (config.entities[15] ? 'unknown' : 'off')]]",
+      "template": {
+        "type": "repeat",
+        "direction": "row",
+        "fill": true,
+        "as": "match",
+        "items": "=[(contains(readings, 'on') ? readings[0] == 'on' : readings[0] != 'off') ? 0 : (contains(readings, 'on') ? readings[1] == 'on' : readings[1] != 'off') ? 1 : (contains(readings, 'on') ? readings[2] == 'on' : readings[2] != 'off') ? 2 : (contains(readings, 'on') ? readings[3] == 'on' : readings[3] != 'off') ? 3 : (contains(readings, 'on') ? readings[4] == 'on' : readings[4] != 'off') ? 4 : (contains(readings, 'on') ? readings[5] == 'on' : readings[5] != 'off') ? 5 : (contains(readings, 'on') ? readings[6] == 'on' : readings[6] != 'off') ? 6 : (contains(readings, 'on') ? readings[7] == 'on' : readings[7] != 'off') ? 7 : (contains(readings, 'on') ? readings[8] == 'on' : readings[8] != 'off') ? 8 : (contains(readings, 'on') ? readings[9] == 'on' : readings[9] != 'off') ? 9 : (contains(readings, 'on') ? readings[10] == 'on' : readings[10] != 'off') ? 10 : (contains(readings, 'on') ? readings[11] == 'on' : readings[11] != 'off') ? 11 : (contains(readings, 'on') ? readings[12] == 'on' : readings[12] != 'off') ? 12 : (contains(readings, 'on') ? readings[13] == 'on' : readings[13] != 'off') ? 13 : (contains(readings, 'on') ? readings[14] == 'on' : readings[14] != 'off') ? 14 : (contains(readings, 'on') ? readings[15] == 'on' : readings[15] != 'off') ? 15 : -1]",
+        "template": {
+          "type": "box",
+          "padding": "=config.grid_options.rows == 1 ? [4, 8, 4, 13] : (config.grid_options.columns ?? 12) <= 6 ? [8, 10] : [10, 16]",
+          "radius": "=size.radius",
+          "fill": "=contains(readings, 'on') ? '#842029' : match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? null : '#624410'",
+          "align": "left",
+          "tap": {
+            "action": "=match >= 0 && config.entities[match].entity && (len(config.entities) <= 16 || contains(readings, 'on')) ? 'more-info' : 'none'",
+            "entity": "=match >= 0 ? config.entities[match].entity : null"
+          },
+          "child": {
+            "type": "row",
+            "gap": "=config.grid_options.rows == 1 ? 10 : (config.grid_options.columns ?? 12) <= 6 ? 8 : 12",
+            "align": "center",
+            "children": [
+              {
+                "type": "box",
+                "width": "=config.grid_options.rows == 1 ? 26 : 32",
+                "height": "=config.grid_options.rows == 1 ? 26 : 32",
+                "radius": 999,
+                "fill": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? '#174C35' : null",
+                "child": {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "vector",
+                      "visible": "=contains(readings, 'on')",
+                      "view_box": [26, 26],
+                      "channels": {"pulse": {"wave": true, "min": 0.25, "max": 0.9, "period": 2000}},
+                      "ops": [
+                        {"type": "circle", "cx": 13, "cy": 13, "r": 11, "stroke": "#FFB2B7", "width": 1.5, "opacity": "=anim.pulse"}
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "icon": "=contains(readings, 'on') ? 'mdi:water-alert' : match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? 'mdi:water-check' : 'mdi:alert-circle-outline'",
+                      "size": "=config.grid_options.rows == 1 ? 16 : (config.grid_options.columns ?? 12) <= 6 ? 18 : 24",
+                      "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? '#A5E9C2' : '#FFFFFF'"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "column",
+                "align": "start",
+                "justify": "center",
+                "gap": "=config.grid_options.rows == 1 ? 0 : 4",
+                "flex": 1,
+                "children": [
+                  {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": 12, "line_height": 1.1, "max_lines": 1, "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.muted : '#FFFFFF'"},
+                  {
+                    "type": "text",
+                    "text": "=len(config.entities) == 0 ? 'Select leak sensors' : contains(readings, 'on') ? (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity) + ' leak' : len(config.entities) > 16 ? 'Select up to 16 sensors' : match >= 0 ? 'Check: ' + (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity || 'missing sensor') : 'No leaks'",
+                    "size": "=config.grid_options.rows == 1 && (config.grid_options.columns ?? 12) <= 6 ? 11 : config.grid_options.rows == 1 || (config.grid_options.columns ?? 12) <= 6 ? 12 : 14",
+                    "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
+                    "weight": "semibold",
+                    "max_lines": "=config.grid_options.rows == 1 ? 2 : 3",
+                    "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.text : '#FFFFFF'"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
