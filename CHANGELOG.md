@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.7](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.7)
+
+- Match built-in dashboard typography in compact and two-row layouts. Leak now follows the dashboard's Text scale setting.
+
 ## [0.4.6](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.6)
 
 - Use sentence case for the plugin name: **Leak card**. The dashboard picker still shows **Leak**.

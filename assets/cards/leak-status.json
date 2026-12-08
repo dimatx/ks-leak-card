@@ -64,14 +64,14 @@
                 "gap": "=config.grid_options.rows == 1 ? 0 : 4",
                 "flex": 1,
                 "children": [
-                  {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": 12, "line_height": 1.1, "max_lines": 1, "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.muted : '#FFFFFF'"},
+                  {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": "=size.state", "line_height": 1.1, "max_lines": 1, "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.muted : '#FFFFFF'"},
                   {
                     "type": "text",
                     "text": "=len(config.entities) == 0 ? 'Select leak sensors' : contains(readings, 'on') ? (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity) + ' leak' : len(config.entities) > 16 ? 'Select up to 16 sensors' : match >= 0 ? (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity || 'Sensor') + (readings[match] == 'unavailable' ? ' unavailable' : ' unknown') : 'No leaks'",
-                    "size": "=config.grid_options.rows == 1 && (config.grid_options.columns ?? 12) <= 6 ? 11 : config.grid_options.rows == 1 || (config.grid_options.columns ?? 12) <= 6 ? 12 : 14",
+                    "size": "=size.name",
                     "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
                     "weight": "semibold",
-                    "max_lines": "=config.grid_options.rows == 1 ? 2 : 3",
+                    "max_lines": "=config.grid_options.rows == 1 ? clamp(floor((size.row - 8) / (size.name * 1.1)), 1, 2) : clamp(floor((2 * size.row + size.gap - 24 - size.state * 1.1) / (size.name * 1.15)), 1, 3)",
                     "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.text : '#FFFFFF'"
                   }
                 ]

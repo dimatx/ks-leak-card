@@ -4,7 +4,7 @@
   "id": "ks-leak-card",
   "name": "Leak card",
   "icon": "icon.png",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.3",
   "description": "A read-only, three-state leak status card for native dashboards.",
