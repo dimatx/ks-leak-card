@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.5](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.5)
+
+- Renamed the plugin to **Leak Card** in Plugin Manager and the plugin directory. The dashboard card is still **Leak**.
+- Updated the README with native screenshots of the three states and layout options.
+
 ## [0.4.4](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.4)
 
 - Amber sensor warnings now name the sensor and distinguish unavailable from unknown.
