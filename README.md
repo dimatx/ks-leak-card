@@ -2,8 +2,6 @@
 
 A compact, read-only leak status card for **Kiosk Satellite 2026.12.3 or newer**. Pick your Home Assistant leak sensors directly in the native dashboard editor. No group, template helper, or WebView is required.
 
-![Three example states: No leaks, Laundry unknown, and Kitchen leak](docs/status-preview.png)
-
 ## Installation
 
 Use this button or paste `https://github.com/dimatx/ks-leak-card` into **Settings > Plugin Manager > Add plugin**. Enable **Leak** on each kiosk that will render the card.
@@ -24,6 +22,8 @@ Use this button or paste `https://github.com/dimatx/ks-leak-card` into **Setting
 | A selected sensor is unavailable, and none report a leak | **Laundry unavailable** (example): amber. |
 | A selected sensor is unknown or missing, and none report a leak | **Laundry unknown** (example): amber. |
 | Every selected sensor is `off` | **No leaks**: neutral background with a green icon. |
+
+![Native Kiosk Satellite capture: No leaks, Laundry unknown, and Kitchen leak](docs/leak-native-states-2x.png)
 
 When several sensors need attention, the card shows the first matching sensor in list order. Tap a red or amber sensor alert to open that sensor's details. Tapping **No leaks** does nothing. An empty or oversized list never shows an all-clear.
 
