@@ -10,7 +10,7 @@ A read-only card for **Kiosk Satellite 2026.12.3 or newer**. See which Home Assi
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=dimatx/ks-leak-card)
 
-1. Install using the button above, or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Manager → Add plugin**. Enable **Leak Card** on each kiosk that will show the card.
+1. Install using the button above, or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Manager → Add plugin**. Enable **Leak card** on each kiosk that will show the card.
 2. In the native dashboard editor, choose **Add card → Leak** and select up to **16 individual binary sensors**. Tap any sensor row to give it a short display name, such as `Kitchen`.
 3. Optional: Adjust the card under **Size**.
 
