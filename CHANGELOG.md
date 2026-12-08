@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.4](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.4)
+
+- Amber sensor warnings now name the sensor and distinguish unavailable from unknown.
+- Replaced the README preview with a high-resolution capture of the native card.
+
 ## [0.4.3](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.3)
 
 - Added a preview and clearer installation, sizing, and sensor setup instructions.
