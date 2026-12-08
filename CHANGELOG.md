@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.4.6](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.6)
+
+- Use sentence case for the plugin name: **Leak card**. The dashboard picker still shows **Leak**.
+
 ## [0.4.5](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.5)
 
 - Renamed the plugin to **Leak Card** in Plugin Manager and the plugin directory. The dashboard card is still **Leak**.
