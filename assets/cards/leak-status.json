@@ -1,85 +1,63 @@
 {
-  "type": "stack",
-  "tap": {"action": "none"},
-  "children": [
-    {
-      "type": "repeat",
-      "position": {"left": 0, "top": 0, "right": 0, "bottom": 0},
-      "direction": "row",
-      "fill": true,
-      "as": "readings",
-      "items": "=[[state(config.entities[0].entity) ?? (config.entities[0] ? 'unknown' : 'off'), state(config.entities[1].entity) ?? (config.entities[1] ? 'unknown' : 'off'), state(config.entities[2].entity) ?? (config.entities[2] ? 'unknown' : 'off'), state(config.entities[3].entity) ?? (config.entities[3] ? 'unknown' : 'off'), state(config.entities[4].entity) ?? (config.entities[4] ? 'unknown' : 'off'), state(config.entities[5].entity) ?? (config.entities[5] ? 'unknown' : 'off'), state(config.entities[6].entity) ?? (config.entities[6] ? 'unknown' : 'off'), state(config.entities[7].entity) ?? (config.entities[7] ? 'unknown' : 'off'), state(config.entities[8].entity) ?? (config.entities[8] ? 'unknown' : 'off'), state(config.entities[9].entity) ?? (config.entities[9] ? 'unknown' : 'off'), state(config.entities[10].entity) ?? (config.entities[10] ? 'unknown' : 'off'), state(config.entities[11].entity) ?? (config.entities[11] ? 'unknown' : 'off'), state(config.entities[12].entity) ?? (config.entities[12] ? 'unknown' : 'off'), state(config.entities[13].entity) ?? (config.entities[13] ? 'unknown' : 'off'), state(config.entities[14].entity) ?? (config.entities[14] ? 'unknown' : 'off'), state(config.entities[15].entity) ?? (config.entities[15] ? 'unknown' : 'off')]]",
-      "template": {
-        "type": "repeat",
-        "direction": "row",
-        "fill": true,
-        "as": "match",
-        "items": "=[(contains(readings, 'on') ? readings[0] == 'on' : readings[0] != 'off') ? 0 : (contains(readings, 'on') ? readings[1] == 'on' : readings[1] != 'off') ? 1 : (contains(readings, 'on') ? readings[2] == 'on' : readings[2] != 'off') ? 2 : (contains(readings, 'on') ? readings[3] == 'on' : readings[3] != 'off') ? 3 : (contains(readings, 'on') ? readings[4] == 'on' : readings[4] != 'off') ? 4 : (contains(readings, 'on') ? readings[5] == 'on' : readings[5] != 'off') ? 5 : (contains(readings, 'on') ? readings[6] == 'on' : readings[6] != 'off') ? 6 : (contains(readings, 'on') ? readings[7] == 'on' : readings[7] != 'off') ? 7 : (contains(readings, 'on') ? readings[8] == 'on' : readings[8] != 'off') ? 8 : (contains(readings, 'on') ? readings[9] == 'on' : readings[9] != 'off') ? 9 : (contains(readings, 'on') ? readings[10] == 'on' : readings[10] != 'off') ? 10 : (contains(readings, 'on') ? readings[11] == 'on' : readings[11] != 'off') ? 11 : (contains(readings, 'on') ? readings[12] == 'on' : readings[12] != 'off') ? 12 : (contains(readings, 'on') ? readings[13] == 'on' : readings[13] != 'off') ? 13 : (contains(readings, 'on') ? readings[14] == 'on' : readings[14] != 'off') ? 14 : (contains(readings, 'on') ? readings[15] == 'on' : readings[15] != 'off') ? 15 : -1]",
-        "template": {
-          "type": "box",
-          "padding": "=config.grid_options.rows == 1 ? [4, 8, 4, 13] : (config.grid_options.columns ?? 12) <= 6 ? [8, 10] : [10, 16]",
-          "radius": "=size.radius",
-          "fill": "=contains(readings, 'on') ? '#842029' : match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? null : '#624410'",
-          "align": "left",
-          "tap": {
-            "action": "=match >= 0 && config.entities[match].entity && (len(config.entities) <= 16 || contains(readings, 'on')) ? 'more-info' : 'none'",
-            "entity": "=match >= 0 ? config.entities[match].entity : null"
-          },
-          "child": {
-            "type": "row",
-            "gap": "=config.grid_options.rows == 1 ? 10 : (config.grid_options.columns ?? 12) <= 6 ? 8 : 12",
-            "align": "center",
-            "children": [
-              {
-                "type": "box",
-                "width": "=config.grid_options.rows == 1 ? 26 : 32",
-                "height": "=config.grid_options.rows == 1 ? 26 : 32",
-                "radius": 999,
-                "fill": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? '#174C35' : null",
-                "child": {
-                  "type": "stack",
-                  "children": [
-                    {
-                      "type": "vector",
-                      "visible": "=contains(readings, 'on')",
-                      "view_box": [26, 26],
-                      "channels": {"pulse": {"wave": true, "min": 0.25, "max": 0.9, "period": 2000}},
-                      "ops": [
-                        {"type": "circle", "cx": 13, "cy": 13, "r": 11, "stroke": "#FFB2B7", "width": 1.5, "opacity": "=anim.pulse"}
-                      ]
-                    },
-                    {
-                      "type": "icon",
-                      "icon": "=contains(readings, 'on') ? 'mdi:water-alert' : match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? 'mdi:water-check' : 'mdi:alert-circle-outline'",
-                      "size": "=config.grid_options.rows == 1 ? 16 : (config.grid_options.columns ?? 12) <= 6 ? 18 : 24",
-                      "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? '#A5E9C2' : '#FFFFFF'"
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "column",
-                "align": "start",
-                "justify": "center",
-                "gap": "=config.grid_options.rows == 1 ? 0 : 4",
-                "flex": 1,
-                "children": [
-                  {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": "=size.state", "line_height": 1.1, "max_lines": 1, "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.muted : '#FFFFFF'"},
-                  {
-                    "type": "text",
-                    "text": "=len(config.entities) == 0 ? 'Select leak sensors' : contains(readings, 'on') ? (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity) + ' leak' : len(config.entities) > 16 ? 'Select up to 16 sensors' : match >= 0 ? (config.entities[match].name || name(config.entities[match].entity) || config.entities[match].entity || 'Sensor') + (readings[match] == 'unavailable' ? ' unavailable' : ' unknown') : 'No leaks'",
-                    "size": "=size.name",
-                    "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
-                    "weight": "semibold",
-                    "max_lines": "=config.grid_options.rows == 1 ? clamp(floor((size.row - 8) / (size.name * 1.1)), 1, 2) : clamp(floor((2 * size.row + size.gap - 24 - size.state * 1.1) / (size.name * 1.15)), 1, 3)",
-                    "color": "=match == -1 && len(config.entities) > 0 && len(config.entities) <= 16 ? skin.text : '#FFFFFF'"
-                  }
-                ]
-              }
-            ]
-          }
+  "type": "box",
+  "padding": "=config.grid_options.rows == 1 ? [4, 8, 4, 13] : (config.grid_options.columns ?? 12) <= 6 ? [8, 10] : [10, 16]",
+  "radius": "=size.radius",
+  "let": {
+    "sensors": "=config.entities ?? []",
+    "batteries": "=config.batteries ?? []",
+    "threshold": "=num(config.battery_threshold ?? 20)",
+    "threshold_valid": "=threshold != null && threshold >= 0 && threshold <= 100",
+    "mapping_errors": "=filter(batteries, b => b.entity == null || b.entity == '' || b.battery == null || b.battery == '' || !contains(map(sensors, s => s.entity), b.entity) || len(filter(batteries, other => other.entity == b.entity)) > 1)",
+    "wet": "=filter(sensors, s => s.entity != null && s.entity != '' && state(s.entity) == 'on')",
+    "warning": "=filter(sensors, s => !contains(wet, s) && (s.entity == null || s.entity == '' || state(s.entity) != 'off' || (len(filter(batteries, b => b.entity == s.entity)) > 0 && (!threshold_valid || num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) == null || !(num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) >= 0 && num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) <= 100) || num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) <= threshold))))",
+    "healthy": "=len(sensors) > 0 && len(sensors) <= 16 && len(wet) == 0 && len(warning) == 0 && len(mapping_errors) == 0",
+    "first": "=len(wet) > 0 ? wet[0] : len(warning) > 0 ? warning[0] : null",
+    "more": "=len(wet) + len(warning) - 1",
+    "more_suffix": "=more > 0 ? ' and ' + str(more) + (more == 1 ? ' other' : ' others') : ''",
+    "compact": "=config.grid_options.rows == 1 && (config.grid_options.columns ?? 12) <= 6",
+    "first_battery": "=first == null ? null : find(batteries, b => b.entity == first.entity).battery",
+    "battery_value": "=first_battery == null || first_battery == '' ? null : num(state(first_battery))",
+    "reason": "=first == null ? '' : first.entity == null || first.entity == '' ? 'not configured' : state(first.entity) == 'unavailable' ? 'unavailable' : state(first.entity) != 'off' ? 'unknown' : !threshold_valid ? 'battery threshold invalid' : battery_value == null || !(battery_value >= 0 && battery_value <= 100) ? 'battery unknown' : 'low battery'",
+    "compact_reason": "=reason == 'not configured' ? 'Add sensor' : reason == 'unavailable' ? 'Sensor unavailable' : reason == 'unknown' ? 'Sensor unknown' : reason == 'battery threshold invalid' ? 'Check threshold' : reason == 'battery unknown' ? 'Battery unknown' : 'Low battery'"
+  },
+  "fill": "=len(wet) > 0 ? '#842029' : healthy ? null : '#624410'",
+  "child": {
+    "type": "row",
+    "gap": "=config.grid_options.rows == 1 ? 10 : (config.grid_options.columns ?? 12) <= 6 ? 8 : 12",
+    "align": "center",
+    "children": [
+      {
+        "type": "box",
+        "width": "=config.grid_options.rows == 1 ? 26 : 32",
+        "height": "=config.grid_options.rows == 1 ? 26 : 32",
+        "radius": 999,
+        "fill": "=healthy ? '#174C35' : null",
+        "child": {
+          "type": "icon",
+          "icon": "=len(wet) > 0 ? 'mdi:water' : healthy ? 'mdi:check' : 'mdi:alert-circle-outline'",
+          "size": "=config.grid_options.rows == 1 ? 18 : (config.grid_options.columns ?? 12) <= 6 ? 20 : 26",
+          "color": "=healthy ? '#A5E9C2' : '#FFFFFF'"
         }
+      },
+      {
+        "type": "column",
+        "align": "start",
+        "justify": "center",
+        "gap": "=config.grid_options.rows == 1 ? 0 : 4",
+        "flex": 1,
+        "children": [
+          {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": "=size.state", "line_height": 1.1, "max_lines": 1, "color": "=healthy ? skin.muted : '#FFFFFF'"},
+          {
+            "type": "text",
+            "text": "=len(sensors) == 0 ? (compact ? 'Add sensors' : 'Select leak sensors') : len(wet) > 0 ? (compact ? 'Leak detected' : (first.name || name(first.entity) || first.entity || 'Sensor') + ' leak' + more_suffix) : len(sensors) > 16 ? (compact ? 'Too many sensors' : 'Select up to 16 sensors') : len(mapping_errors) > 0 ? (compact ? 'Check mappings' : 'Check battery mappings') : len(warning) > 0 ? (compact ? (more > 0 ? str(more + 1) + ' issues' : compact_reason) : (first.name || name(first.entity) || first.entity || 'Sensor') + ' ' + reason + more_suffix) : 'No leaks'",
+            "size": "=size.name",
+            "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
+            "weight": "semibold",
+            "max_lines": "=config.grid_options.rows == 1 ? clamp(floor((size.row - 8) / (size.name * 1.1)), 1, 2) : clamp(floor((2 * size.row + size.gap - 24 - size.state * 1.1) / (size.name * 1.15)), 1, 3)",
+            "color": "=healthy ? skin.text : '#FFFFFF'"
+          }
+        ]
       }
-    }
-  ]
+    ]
+  }
 }

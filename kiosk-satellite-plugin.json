@@ -4,9 +4,9 @@
   "id": "ks-leak-card",
   "name": "Leak card",
   "icon": "icon.png",
-  "version": "0.4.7",
+  "version": "0.5.0",
   "minAndroidSdk": 24,
-  "minAppVersion": "2026.12.3",
+  "minAppVersion": "2026.12.10",
   "description": "A read-only, three-state leak status card for native dashboards.",
   "author": "dimatx",
   "license": "MIT",
@@ -22,8 +22,30 @@
         "group": "information",
         "template": "cards/leak-status.json",
         "size": {"columns": 12, "rows": 2},
+        "popup": {"template": "cards/leak-details.json", "name": "Leaks", "icon": "mdi:water-alert"},
         "settings": [
-          {"key": "entities", "type": "entities", "name": "Leak sensors", "domains": ["binary_sensor"]}
+          {"key": "entities", "type": "entities", "name": "Leak sensors", "domains": ["binary_sensor"]},
+          {
+            "key": "batteries",
+            "type": "list",
+            "name": "Battery mappings",
+            "addTitle": "Add battery mapping",
+            "maxItems": 16,
+            "row": {"title": "entity", "subtitle": "battery"},
+            "fields": [
+              {"key": "entity", "type": "entity", "title": "Leak sensor", "domains": ["binary_sensor"], "required": true},
+              {"key": "battery", "type": "entity", "title": "Battery level", "domains": ["sensor"], "required": true}
+            ]
+          },
+          {
+            "key": "battery_threshold",
+            "type": "number",
+            "name": "Low battery threshold (%)",
+            "default": 20,
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
         ]
       }
     ]

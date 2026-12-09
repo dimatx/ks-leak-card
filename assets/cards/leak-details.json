@@ -1,0 +1,82 @@
+{
+  "type": "box",
+  "padding": [12, 16],
+  "radius": "=size.radius",
+  "let": {
+    "sensors": "=config.entities ?? []",
+    "batteries": "=config.batteries ?? []",
+    "threshold": "=num(config.battery_threshold ?? 20)",
+    "threshold_valid": "=threshold != null && threshold >= 0 && threshold <= 100",
+    "mapping_errors": "=filter(batteries, b => b.entity == null || b.entity == '' || b.battery == null || b.battery == '' || !contains(map(sensors, s => s.entity), b.entity) || len(filter(batteries, other => other.entity == b.entity)) > 1)",
+    "wet": "=filter(sensors, s => s.entity != null && s.entity != '' && state(s.entity) == 'on')",
+    "warning": "=filter(sensors, s => !contains(wet, s) && (s.entity == null || s.entity == '' || state(s.entity) != 'off' || (len(filter(batteries, b => b.entity == s.entity)) > 0 && (!threshold_valid || num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) == null || !(num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) >= 0 && num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) <= 100) || num(state(filter(batteries, b => b.entity == s.entity)[0].battery)) <= threshold))))",
+    "healthy": "=len(sensors) > 0 && len(sensors) <= 16 && len(wet) == 0 && len(warning) == 0 && len(mapping_errors) == 0",
+    "clear": "=filter(sensors, s => !contains(wet, s) && !contains(warning, s))"
+  },
+  "child": {
+    "type": "column",
+    "align": "stretch",
+    "gap": 10,
+    "children": [
+      {"type": "text", "text": "Select leak sensors in card settings", "visible": "=len(sensors) == 0", "size": "=size.state", "color": "=skin.muted"},
+      {"type": "text", "text": "Select up to 16 sensors in card settings", "visible": "=len(sensors) > 16", "size": "=size.state", "color": "=skin.muted"},
+      {"type": "text", "text": "Check battery mappings in card settings", "visible": "=len(mapping_errors) > 0", "size": "=size.state", "color": "=skin.muted"},
+      {
+        "type": "repeat",
+        "items": "=filter([wet, warning, clear], g => len(g) > 0)",
+        "as": "group",
+        "direction": "column",
+        "gap": 8,
+        "template": {
+          "type": "repeat",
+          "items": "=group",
+          "as": "sensor",
+          "direction": "column",
+          "gap": 8,
+          "template": {
+            "type": "box",
+            "padding": [12, 14],
+            "radius": "=size.radius",
+            "let": {
+              "row_wet": "=contains(wet, sensor)",
+              "row_warning": "=contains(warning, sensor)",
+              "mapping": "=filter(batteries, b => b.entity == sensor.entity)[0]",
+              "has_battery": "=mapping != null && mapping.battery != null && mapping.battery != ''",
+              "battery_value": "=has_battery ? num(state(mapping.battery)) : null",
+              "battery_valid": "=battery_value != null && battery_value >= 0 && battery_value <= 100",
+              "sensor_text": "=sensor.entity == null || sensor.entity == '' ? 'not configured' : state(sensor.entity) == 'on' ? 'wet' : state(sensor.entity) == 'off' ? 'dry' : state(sensor.entity) == 'unavailable' ? 'unavailable' : 'unknown'",
+              "battery_text": "=!threshold_valid ? 'battery threshold invalid' : !battery_valid ? (state(mapping.battery) == 'unavailable' ? 'battery unavailable' : 'battery unknown') : battery_value <= threshold ? 'battery low (' + str(battery_value) + '%)' : 'battery ' + str(battery_value) + '%'"
+            },
+            "fill": "=row_wet ? '#842029' : row_warning ? '#624410' : skin.box",
+            "tap": {"action": "=sensor.entity != null && sensor.entity != '' ? 'more-info' : 'none'", "entity": "=sensor.entity"},
+            "child": {
+              "type": "row",
+              "align": "center",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "box",
+                  "width": 36,
+                  "height": 36,
+                  "radius": 999,
+                  "fill": "=row_wet || row_warning ? null : '#174C35'",
+                  "child": {"type": "icon", "icon": "=row_wet ? 'mdi:water' : row_warning ? 'mdi:alert-circle-outline' : 'mdi:check'", "size": 28, "color": "=row_wet || row_warning ? '#FFFFFF' : '#A5E9C2'"}
+                },
+                {
+                  "type": "column",
+                  "align": "start",
+                  "gap": 3,
+                  "flex": 1,
+                  "children": [
+                    {"type": "text", "text": "=sensor.name || name(sensor.entity) || sensor.entity || 'Sensor'", "size": "=size.name", "max_lines": 2, "color": "=row_wet || row_warning ? '#FFFFFF' : skin.text"},
+                    {"type": "text", "text": "=sensor_text + (has_battery ? ' / ' + battery_text : '')", "size": "=size.state", "max_lines": 2, "color": "=row_wet || row_warning ? '#FFFFFF' : skin.muted"}
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

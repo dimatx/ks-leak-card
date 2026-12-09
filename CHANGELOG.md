@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.5.0)
+
+- Add an all-sensor status popup and optional battery mappings with a per-card low-battery threshold.
+- Use clear, non-blinking status icons and compact labels on half-width, one-row cards.
+- Require Kiosk Satellite 2026.12.10 for native popup and list settings.
+
 ## [0.4.7](https://github.com/dimatx/ks-leak-card/releases/tag/v0.4.7)
 
 - Match built-in dashboard typography in compact and two-row layouts. Leak now follows the dashboard's Text scale setting.

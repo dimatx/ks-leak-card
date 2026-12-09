@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: jxlarrea/kiosk-satellite-plugins
-          ref: 5d1de8995100d02e0cee10e09413b9c1bfda4ba9
+          ref: 7cba873fcb942b5c8b6c6095280cab9e852d72b4
           path: .ks-sdk
           persist-credentials: false
       - uses: actions/setup-java@v4
@@ -38,9 +38,12 @@ jobs:
       - name: Install Android build tools
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build and verify package
+        env:
+          KS_PLUGIN_SDK: ${{ github.workspace }}/.ks-sdk
         run: |
           version="${GITHUB_REF_NAME#v}"
           python3 .ks-sdk/tools/build.py . --android-platform 35 --version "$version"
+          python3 tests/test_package.py
           cd dist
           package="ks-leak-card-$version.zip"
           sha256sum --check "$package.sha256"

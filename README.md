@@ -4,32 +4,38 @@
   <img src="docs/leak-readme-hero.png" width="800" alt="Leak card for Kiosk Satellite showing three native states: No leaks, Laundry unknown, and Kitchen leak.">
 </p>
 
-A read-only card for **Kiosk Satellite 2026.12.3 or newer**. See which Home Assistant leak sensor needs attention without opening another dashboard. No group, template helper, or WebView required.
+A read-only card for **Kiosk Satellite 2026.12.10 or newer**. See which Home Assistant leak sensor needs attention without opening another dashboard. No group, template helper, or WebView required.
 
 ## Install and set up
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=dimatx/ks-leak-card)
 
 1. Install using the button above, or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Manager → Add plugin**. Enable **Leak card** on each kiosk that will show the card.
-2. In the native dashboard editor, choose **Add card → Leak** and select up to **16 individual binary sensors**. Tap any sensor row to give it a short display name, such as `Kitchen`.
-3. Optional: Adjust the card under **Size**.
+2. In the native dashboard editor, choose **Add card → Leak** and select up to **16 individual binary sensors**. Tap any sensor row to give it a short name.
+3. Optional: Under **Battery mappings**, pair each selected leak sensor with its percentage battery sensor. Set the card's low battery threshold (20% by default) and adjust the card under **Size**.
+
+Existing Leak cards retain their sensor IDs and names. Battery monitoring is optional and applies only to mapped sensors. Each mapping must refer to a selected leak sensor and have a unique leak sensor and a battery entity; invalid mappings show a warning. This version requires KS 2026.12.10; update every kiosk that uses the card before updating the plugin.
 
 ## What the card shows
 
 | Sensor readings | Card |
 | --- | --- |
-| Any selected sensor is `on` | **Kitchen leak** (example): red, with a gently pulsing icon ring. A leak takes priority over unavailable sensors. |
+| Any selected sensor is `on` | **Kitchen leak** (example): red. A leak takes priority over unavailable sensors. |
 | A selected sensor is unavailable, and none report a leak | **Laundry unavailable** (example): amber. |
 | A selected sensor is unknown or missing, and none report a leak | **Laundry unknown** (example): amber. |
-| Every selected sensor is `off` | **No leaks**: neutral background with a green icon. |
+| A configured battery is at or below the threshold | **Laundry low battery** (example): amber. |
+| A configured battery is unavailable, invalid, or outside 0–100% | **Laundry battery unknown** (example): amber. |
+| Every selected sensor is `off` and every configured battery is above the threshold | **No leaks**: neutral background with a green icon. |
 
-When several sensors need attention, the card shows the first matching sensor in list order. Tap a red or amber sensor alert to open that sensor's details. Tapping **No leaks** does nothing. An empty or oversized list never shows an all-clear.
+Leaks take priority over warnings; when several sensors need attention, the card shows the first in the highest-priority group and counts the others. Tap the card to see all configured sensors, including dry ones, with wet sensors first, then warnings. Tap a row to open the sensor's details. An empty or oversized list never shows an all-clear.
 
 The card uses the kiosk's existing Home Assistant connection and sends no sensor data to third parties. It does not control a water valve or replace Home Assistant leak notifications.
 
 ## Layout options
 
 Set **Columns** to `6` for half a section or `12` for the full section. Use **1 row** for the icon and status, or **2 rows** to show the title and give longer names room to wrap.
+
+On a half-width, one-row card, the compact status omits sensor names to stay readable; tap it for the full list and details.
 
 <p align="center">
   <img src="docs/leak-readme-layouts.png" width="620" alt="Native Leak card layouts: half-width one-row card without a title; half-width two-row card with a title; full-width two-row card with a title and more room for the status.">
