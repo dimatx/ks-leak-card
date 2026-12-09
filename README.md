@@ -48,3 +48,10 @@ For a local developer ZIP, run `python tools/build.py <path-to-ks-leak-card>` fr
 Once the workflow succeeds, run the SDK's [Community Plugins check](https://github.com/jxlarrea/kiosk-satellite-plugins#submit-your-plugin) against the public repository before submitting it to the directory.
 
 See the [changelog](CHANGELOG.md) for release history. For help or bug reports, use [GitHub Issues](https://github.com/dimatx/ks-leak-card/issues).
+
+## More Kiosk Satellite plugins
+
+- [Navigation bar](https://github.com/dimatx/kiosk-satellite-navbar) — navigation for pages, menus and camera views.
+- [Action bar](https://github.com/dimatx/kiosk-satellite-action-bar) — controls for lights, shades, locks and more.
+- [Live notifications](https://github.com/dimatx/kiosk-satellite-live-notifications) — rotating entity updates on dashboards and screensavers.
+- [Door card](https://github.com/dimatx/kiosk-satellite-door-card) — door and lock status at a glance.
