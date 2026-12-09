@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.6.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.6.0)
+
+- Add a paired Leak card with a name, leak sensor, and optional battery in each row.
+- Keep existing cards and their separate sensor and battery settings as Leak (legacy).
+- Warn about duplicate leak sensors instead of showing an all-clear.
+
 ## [0.5.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.5.0)
 
 - Add an all-sensor status popup and optional battery mappings with a per-card low-battery threshold.

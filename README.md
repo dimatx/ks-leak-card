@@ -11,10 +11,10 @@ A read-only card for **Kiosk Satellite 2026.12.10 or newer**. See which Home Ass
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=dimatx/ks-leak-card)
 
 1. Install using the button above, or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Manager → Add plugin**. Enable **Leak card** on each kiosk that will show the card.
-2. In the native dashboard editor, choose **Add card → Leak** and select up to **16 individual binary sensors**. Tap any sensor row to give it a short name.
-3. Optional: Under **Battery mappings**, pair each selected leak sensor with its percentage battery sensor. Set the card's low battery threshold (20% by default) and adjust the card under **Size**.
+2. In the native dashboard editor, choose **Add card → Leak**. Add up to **16** rows, each with a name, leak sensor, and optional percentage battery sensor.
+3. Set the card's low battery threshold (20% by default) and adjust the card under **Size**.
 
-Existing Leak cards retain their sensor IDs and names. Battery monitoring is optional and applies only to mapped sensors. Each mapping must refer to a selected leak sensor and have a unique leak sensor and a battery entity; invalid mappings show a warning. This version requires KS 2026.12.10; update every kiosk that uses the card before updating the plugin.
+Existing cards continue to work as **Leak (legacy)**, with their original separate sensor and battery settings unchanged. To move one to the paired setup, add a new **Leak** card and enter each sensor and its optional battery together; verify the new card before removing the legacy card. Battery monitoring applies only to sensors with a battery selected. Duplicate leak sensors and invalid legacy mappings show a warning. This version requires KS 2026.12.10; update every kiosk that uses the card before updating the plugin.
 
 ## What the card shows
 

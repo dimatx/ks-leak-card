@@ -4,7 +4,7 @@
   "id": "ks-leak-card",
   "name": "Leak card",
   "icon": "icon.png",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.10",
   "description": "A read-only, three-state leak status card for native dashboards.",
@@ -15,9 +15,43 @@
   "dashboard": {
     "cards": [
       {
-        "key": "leak-status",
+        "key": "leak",
         "name": "Leak",
         "description": "Shows whether all sensors are dry, a leak is detected, or coverage is incomplete.",
+        "icon": "mdi:water-alert",
+        "group": "information",
+        "template": "cards/leak-status.json",
+        "size": {"columns": 12, "rows": 2},
+        "popup": {"template": "cards/leak-details.json", "name": "Leaks", "icon": "mdi:water-alert"},
+        "settings": [
+          {
+            "key": "sensors",
+            "type": "list",
+            "name": "Leak sensors",
+            "addTitle": "Add leak sensor",
+            "maxItems": 16,
+            "row": {"title": "name", "subtitle": ["entity", "battery"]},
+            "fields": [
+              {"key": "name", "type": "string", "title": "Name", "required": true},
+              {"key": "entity", "type": "entity", "title": "Leak sensor", "domains": ["binary_sensor"], "required": true},
+              {"key": "battery", "type": "entity", "title": "Battery level", "domains": ["sensor"]}
+            ]
+          },
+          {
+            "key": "battery_threshold",
+            "type": "number",
+            "name": "Low battery threshold (%)",
+            "default": 20,
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "key": "leak-status",
+        "name": "Leak (legacy)",
+        "description": "For existing cards with separate sensor and battery settings.",
         "icon": "mdi:water-alert",
         "group": "information",
         "template": "cards/leak-status.json",
