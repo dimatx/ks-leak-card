@@ -27,7 +27,7 @@ Existing cards continue to work as **Leak (legacy)**, with their original separa
 | A configured battery is unavailable, invalid, or outside 0–100% | **Laundry battery unknown** (example): amber. |
 | Every selected sensor is `off` and every configured battery is above the threshold | **No leaks**: neutral background with a green icon. |
 
-Leaks take priority over warnings; when several sensors need attention, the card shows the first in the highest-priority group and counts the others. Tap the card to see all configured sensors, including dry ones, with wet sensors first, then warnings. Tap a row to open the sensor's details. An empty or oversized list never shows an all-clear.
+Leaks take priority over warnings. On Kiosk Satellite 2026.12.11 or newer, the summary shows as many affected names as fit, followed by a count such as **Kitchen leak, Laundry low battery +2**. On 2026.12.10, the full list is shown and may be truncated with an ellipsis. Tap the card to see all configured sensors, including dry ones, with wet sensors first, then warnings. Tap a row to open the sensor's details. An empty or oversized list never shows an all-clear.
 
 The card uses the kiosk's existing Home Assistant connection and sends no sensor data to third parties. It does not control a water valve or replace Home Assistant leak notifications.
 
@@ -43,7 +43,7 @@ On a half-width, one-row card, the compact status omits sensor names to stay rea
 
 ## Building and releasing
 
-For a local developer ZIP, run `python tools/build.py <path-to-ks-leak-card>` from a checkout of the [Kiosk Satellite plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins). For repository installs, publish a stable GitHub release tagged `vX.Y.Z`. The **Release** workflow builds the tagged source and attaches the manifest, ZIP, and SHA-256 checksum. Do not upload the assets by hand.
+For a local developer ZIP, run `python tools/build.py <path-to-ks-leak-card>` from a checkout of the [Kiosk Satellite plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins). Run `node --test tests/test_appearance.js` to check the summary wording and priority. For repository installs, publish a stable GitHub release tagged `vX.Y.Z`. The **Release** workflow builds the tagged source and attaches the manifest, ZIP, and SHA-256 checksum. Do not upload the assets by hand.
 
 Once the workflow succeeds, run the SDK's [Community Plugins check](https://github.com/jxlarrea/kiosk-satellite-plugins#submit-your-plugin) against the public repository before submitting it to the directory.
 

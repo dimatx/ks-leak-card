@@ -44,6 +44,7 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           python3 .ks-sdk/tools/build.py . --android-platform 35 --version "$version"
           python3 tests/test_package.py
+          node --test tests/test_appearance.js
           cd dist
           package="ks-leak-card-$version.zip"
           sha256sum --check "$package.sha256"

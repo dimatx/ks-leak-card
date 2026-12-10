@@ -19,7 +19,11 @@
     "first_battery": "=first == null ? null : find(batteries, b => b.entity == first.entity).battery",
     "battery_value": "=first_battery == null || first_battery == '' ? null : num(state(first_battery))",
     "reason": "=first == null ? '' : first.entity == null || first.entity == '' ? 'not configured' : state(first.entity) == 'unavailable' ? 'unavailable' : state(first.entity) != 'off' ? 'unknown' : !threshold_valid ? 'battery threshold invalid' : battery_value == null || !(battery_value >= 0 && battery_value <= 100) ? 'battery unknown' : 'low battery'",
-    "compact_reason": "=reason == 'not configured' ? 'Add sensor' : reason == 'unavailable' ? 'Sensor unavailable' : reason == 'unknown' ? 'Sensor unknown' : reason == 'battery threshold invalid' ? 'Check threshold' : reason == 'battery unknown' ? 'Battery unknown' : 'Low battery'"
+    "compact_reason": "=reason == 'not configured' ? 'Add sensor' : reason == 'unavailable' ? 'Sensor unavailable' : reason == 'unknown' ? 'Sensor unknown' : reason == 'battery threshold invalid' ? 'Check threshold' : reason == 'battery unknown' ? 'Battery unknown' : 'Low battery'",
+    "wet_names": "=map(wet, s => (s.name || name(s.entity) || s.entity || 'Sensor') + ' leak')",
+    "warning_names": "=map(warning, s => (s.name || name(s.entity) || s.entity || 'Sensor') + ' ' + (s.entity == null || s.entity == '' ? 'not configured' : state(s.entity) == 'unavailable' ? 'unavailable' : state(s.entity) != 'off' ? 'unknown' : !threshold_valid ? 'battery threshold invalid' : num(state(find(batteries, b => b.entity == s.entity).battery)) == null || !(num(state(find(batteries, b => b.entity == s.entity).battery)) >= 0 && num(state(find(batteries, b => b.entity == s.entity).battery)) <= 100) ? 'battery unknown' : 'low battery'))",
+    "issue_names": "=map(filter([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49], i => i < len(wet_names) + len(warning_names)), i => i < len(wet_names) ? wet_names[i] : warning_names[i - len(wet_names)])",
+    "use_list": "=!compact && (len(wet) > 0 || (len(sensors) <= 16 && len(duplicate_sensors) == 0 && len(mapping_errors) == 0 && len(warning) > 0)) && len(wet_names) + len(warning_names) <= 50"
   },
   "fill": "=len(wet) > 0 ? '#842029' : healthy ? null : '#624410'",
   "child": {
@@ -50,7 +54,8 @@
           {"type": "text", "text": "Leak", "visible": "=config.grid_options.rows != 1", "size": "=size.state", "line_height": 1.1, "max_lines": 1, "color": "=healthy ? skin.muted : '#FFFFFF'"},
           {
             "type": "text",
-            "text": "=len(sensors) == 0 ? (compact ? 'Add sensors' : 'Select leak sensors') : len(wet) > 0 ? (compact ? 'Leak detected' : (first.name || name(first.entity) || first.entity || 'Sensor') + ' leak' + more_suffix) : len(sensors) > 16 ? (compact ? 'Too many sensors' : 'Select up to 16 sensors') : len(duplicate_sensors) > 0 ? 'Check duplicate sensors' : len(mapping_errors) > 0 ? (compact ? 'Check mappings' : 'Check battery mappings') : len(warning) > 0 ? (compact ? (more > 0 ? str(more + 1) + ' issues' : compact_reason) : (first.name || name(first.entity) || first.entity || 'Sensor') + ' ' + reason + more_suffix) : 'No leaks'",
+            "items": "=use_list ? issue_names : []",
+            "text": "=len(sensors) == 0 ? (compact ? 'Add sensors' : 'Select leak sensors') : use_list ? join(issue_names, ', ') : len(wet) > 0 ? (compact ? 'Leak detected' : (first.name || name(first.entity) || first.entity || 'Sensor') + ' leak' + more_suffix) : len(sensors) > 16 ? (compact ? 'Too many sensors' : 'Select up to 16 sensors') : len(duplicate_sensors) > 0 ? 'Check duplicate sensors' : len(mapping_errors) > 0 ? (compact ? 'Check mappings' : 'Check battery mappings') : len(warning) > 0 ? (compact ? (more > 0 ? str(more + 1) + ' issues' : compact_reason) : (first.name || name(first.entity) || first.entity || 'Sensor') + ' ' + reason + more_suffix) : 'No leaks'",
             "size": "=size.name",
             "line_height": "=config.grid_options.rows == 1 ? 1.1 : 1.15",
             "weight": "semibold",

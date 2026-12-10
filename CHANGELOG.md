@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.6.1](https://github.com/dimatx/ks-leak-card/releases/tag/v0.6.1)
+
+- Fit affected sensor names and a remaining count to the card on Kiosk Satellite 2026.12.11 and newer.
+- Preserve a full-text fallback on 2026.12.10 and the existing compact and configuration-warning behavior.
+
 ## [0.6.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.6.0)
 
 - Add a paired Leak card with a name, leak sensor, and optional battery in each row.
