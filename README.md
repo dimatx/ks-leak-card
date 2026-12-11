@@ -14,7 +14,9 @@ A read-only card for **Kiosk Satellite 2026.12.10 or newer**. See which Home Ass
 2. In the native dashboard editor, choose **Add card → Leak**. Add up to **16** rows, each with a name, leak sensor, and optional percentage battery sensor.
 3. Set the card's low battery threshold (20% by default) and adjust the card under **Size**.
 
-Existing cards continue to work as **Leak (legacy)**, with their original separate sensor and battery settings unchanged. To move one to the paired setup, add a new **Leak** card and enter each sensor and its optional battery together; verify the new card before removing the legacy card. Battery monitoring applies only to sensors with a battery selected. Duplicate leak sensors and invalid legacy mappings show a warning. This version requires KS 2026.12.10; update every kiosk that uses the card before updating the plugin.
+**Upgrading from Leak (legacy):** Version 0.7.0 removes that card type; existing legacy cards will no longer work after upgrading. Before updating, add a new **Leak** card and enter each sensor and its optional battery together. Verify the new card before removing the old one. Existing paired **Leak** cards are unchanged.
+
+Battery monitoring applies only to sensors with a battery selected. Duplicate leak sensors show a warning. This version requires KS 2026.12.10; update every kiosk that uses the card before updating the plugin.
 
 ## What the card shows
 

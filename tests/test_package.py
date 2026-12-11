@@ -27,11 +27,11 @@ class PackageTest(unittest.TestCase):
         expected = path.with_suffix(".zip.sha256").read_text(encoding="utf-8").split()[0]
         self.assertEqual(hashlib.sha256(data).hexdigest(), expected)
 
-    def test_paired_and_legacy_settings_and_shared_states(self):
+    def test_paired_settings_and_shared_states(self):
         manifest = json.loads((ROOT / "kiosk-satellite-plugin.json").read_text(encoding="utf-8"))
         cards_by_key = {card["key"]: card for card in manifest["dashboard"]["cards"]}
         paired = cards_by_key["leak"]
-        legacy = cards_by_key["leak-status"]
+        self.assertEqual(list(cards_by_key), ["leak"])
         settings = {s["key"]: s for s in paired["settings"]}
         rows = settings["sensors"]
         self.assertEqual(rows["type"], "list")
@@ -43,18 +43,11 @@ class PackageTest(unittest.TestCase):
         self.assertEqual(fields["entity"]["domains"], ["binary_sensor"])
         self.assertEqual(fields["battery"]["domains"], ["sensor"])
         self.assertEqual(settings["battery_threshold"]["default"], 20)
-        legacy_settings = {s["key"]: s for s in legacy["settings"]}
-        entities = legacy_settings["entities"]
-        self.assertEqual(entities["type"], "entities")
-        self.assertEqual(entities["domains"], ["binary_sensor"])
-        self.assertEqual(legacy_settings["batteries"]["type"], "list")
-        self.assertEqual(paired["template"], legacy["template"])
-        self.assertEqual(paired["popup"]["template"], legacy["popup"]["template"])
         cards = ROOT / "assets" / "cards"
         summary = json.loads((cards / "leak-status.json").read_text(encoding="utf-8"))
         popup = json.loads((cards / "leak-details.json").read_text(encoding="utf-8"))
         for key in ("sensors", "batteries", "threshold", "threshold_valid",
-                    "mapping_errors", "duplicate_sensors", "wet", "warning", "healthy"):
+                    "duplicate_sensors", "wet", "warning", "healthy"):
             self.assertEqual(summary["let"][key], popup["let"][key])
         self.assertNotIn("anim.", json.dumps(summary))
         self.assertNotIn("anim.", json.dumps(popup))

@@ -41,11 +41,10 @@ test("fit-aware list prioritizes leaks, then describes each warning", () => {
   assert.equal(result.text, result.items.join(", "));
 });
 
-test("legacy sensors retain entity names and missing battery warnings", () => {
+test("paired sensors retain entity names and missing battery warnings", () => {
   const config = {
     grid_options: { columns: 12, rows: 2 },
-    entities: [{ entity: "bath" }, { entity: "hall" }],
-    batteries: [{ entity: "bath", battery: "battery" }],
+    sensors: [{ entity: "bath", battery: "battery" }, { entity: "hall" }],
   };
   const result = render(config, { bath: "off", battery: "unavailable", hall: "on" }, { bath: "Bath", hall: "Hall" });
   assert.deepEqual(result.items, ["Hall leak", "Bath battery unknown"]);
@@ -81,18 +80,27 @@ test("warnings distinguish sensor and battery failure reasons", () => {
 test("configuration errors remain visible, unless a leak takes priority", () => {
   const config = {
     grid_options: { columns: 12, rows: 2 },
-    entities: [{ entity: "bath" }],
-    batteries: [{ entity: "other", battery: "battery" }],
+    sensors: [{ name: "Bath", entity: "bath" }, { name: "Bath", entity: "bath" }],
   };
-  assert.deepEqual(render(config, { bath: "off" }), { items: [], text: "Check battery mappings" });
-  assert.deepEqual(render(config, { bath: "on" }).items, ["bath leak"]);
-  config.entities = Array.from({ length: 17 }, (_, i) => ({ entity: `sensor${i}` }));
+  assert.deepEqual(render(config, { bath: "off" }), { items: [], text: "Check duplicate sensors" });
+  assert.deepEqual(render(config, { bath: "on" }).items, ["Bath leak", "Bath leak"]);
+  config.sensors = Array.from({ length: 17 }, (_, i) => ({ entity: `sensor${i}` }));
   assert.deepEqual(render(config), { items: [], text: "Select up to 16 sensors" });
 });
 
-test("oversized legacy leak lists retain the prior count rather than losing names silently", () => {
+test("oversized imported lists retain the prior count rather than losing names silently", () => {
   const sensors = Array.from({ length: 51 }, (_, i) => ({ name: `Sensor ${i}`, entity: `sensor${i}` }));
   const states = Object.fromEntries(sensors.map((s) => [s.entity, "on"]));
   assert.deepEqual(render({ grid_options: { columns: 12, rows: 2 }, sensors }, states),
     { items: [], text: "Sensor 0 leak and 50 others" });
+});
+
+test("obsolete separate settings do not appear as a healthy paired card", () => {
+  const config = {
+    grid_options: { columns: 12, rows: 2 },
+    entities: [{ entity: "bath" }],
+    batteries: [{ entity: "bath", battery: "battery" }],
+  };
+  assert.deepEqual(render(config, { bath: "off", battery: "100" }),
+    { items: [], text: "Select leak sensors" });
 });

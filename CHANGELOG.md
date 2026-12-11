@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.7.0)
+
+- Remove **Leak (legacy)** from the card picker. This is a breaking change: replace existing legacy cards with the paired **Leak** card before updating.
+
 ## [0.6.1](https://github.com/dimatx/ks-leak-card/releases/tag/v0.6.1)
 
 - Fit affected sensor names and a remaining count to the card on Kiosk Satellite 2026.12.11 and newer.
