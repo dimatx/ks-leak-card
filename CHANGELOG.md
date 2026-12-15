@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.1](https://github.com/dimatx/ks-leak-card/releases/tag/v0.7.1)
+
+- Docs and copy cleanup for consistency.
+
 ## [0.7.0](https://github.com/dimatx/ks-leak-card/releases/tag/v0.7.0)
 
 - Remove **Leak (legacy)** from the card picker. This is a breaking change: replace existing legacy cards with the paired **Leak** card before updating.
