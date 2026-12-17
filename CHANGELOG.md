@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.7.2](https://github.com/dimatx/ks-leak-card/releases/tag/v0.7.2)
+
+- Redrawn plugin icon.
+
 ## [0.7.1](https://github.com/dimatx/ks-leak-card/releases/tag/v0.7.1)
 
 - Docs and copy cleanup for consistency.
