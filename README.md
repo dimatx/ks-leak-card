@@ -1,10 +1,19 @@
 # Leak card for Kiosk Satellite
 
 <p align="center">
-  <img src="docs/leak-readme-hero.png" width="800" alt="Leak card showing three states: No leaks, Laundry unknown, and Kitchen leak.">
+  <img src="docs/leak-readme-hero.png" width="800" alt="Leak card in three states: no leaks, unknown sensor, kitchen leak.">
 </p>
 
-See which Home Assistant leak sensor needs attention, with no group, template helper, or WebView. **Requires Kiosk Satellite 2026.12.10 or newer.**
+**Know which leak sensor needs you, at a glance.**
+
+Your dashboard shows the sensor that is wet, offline or low on battery, with no group or template helper to maintain. **Requires Kiosk Satellite 2026.12.10 or newer.**
+
+## Highlights
+
+- **Leaks come first.** A wet sensor turns the card red and outranks every warning.
+- **Never a false all-clear.** An empty or oversized list never shows green.
+- **Batteries covered too.** Add a battery sensor per row and get a low-battery warning at your threshold.
+- **Details in one tap.** Tap the card for every sensor, wet first, then warnings; tap a row for sensor details.
 
 ## Install
 
@@ -17,9 +26,9 @@ Or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Man
 1. In the native dashboard editor, choose **Add card → Leak**.
 2. Add up to **16** rows: name, leak sensor, and optional battery (percentage sensor).
 3. Set **Low battery (%)** (default 20).
-4. Adjust **Size** as needed.
+4. Adjust **Size** to fit your dashboard.
 
-**Upgrading from 0.6.x:** 0.7.0 removed **Leak (legacy)**. Re-create legacy cards as **Leak** cards before updating, then remove the old ones.
+> **Upgrading from 0.6.x:** 0.7.0 removed **Leak (legacy)**. Re-create legacy cards as **Leak** cards before updating, then remove the old ones.
 
 ## What it shows
 
@@ -32,7 +41,7 @@ Or paste `https://github.com/dimatx/ks-leak-card` into **Settings → Plugin Man
 | A battery is unavailable or outside 0–100% | **Laundry battery unknown**: amber |
 | All sensors `off`, all batteries above threshold | **No leaks**: green icon |
 
-On Kiosk Satellite 2026.12.11 or newer, the summary lists as many affected names as fit, then a count, such as **Kitchen leak, Laundry low battery +2**. On 2026.12.10 it shows the full list, truncated if needed. Tap the card for all sensors (wet first, then warnings); tap a row for sensor details. An empty or oversized list never shows an all-clear. Duplicate leak sensors show a warning.
+On Kiosk Satellite 2026.12.11 or newer, the summary lists as many affected names as fit, then a count, such as **Kitchen leak, Laundry low battery +2**. On 2026.12.10 it shows the full list, truncated if needed. Duplicate leak sensors show a warning.
 
 ## Layout
 
@@ -44,12 +53,12 @@ On Kiosk Satellite 2026.12.11 or newer, the summary lists as many affected names
 Half-width, one-row cards omit sensor names; tap for the full list.
 
 <p align="center">
-  <img src="docs/leak-readme-layouts.png" width="620" alt="Leak card layouts: half-width one-row, half-width two-row with title, and full-width two-row with title.">
+  <img src="docs/leak-readme-layouts.png" width="620" alt="Leak card layouts: half-width one-row, half-width two-row, full-width two-row.">
 </p>
 
 ## Privacy
 
-Uses the kiosk's existing Home Assistant connection. No sensor data goes to third parties. It does not control a water valve or replace Home Assistant leak notifications.
+Private by design: the card uses the kiosk's existing Home Assistant connection and sends no sensor data to third parties. It does not control a water valve or replace Home Assistant leak notifications.
 
 ## Development
 
@@ -66,6 +75,8 @@ Uses the kiosk's existing Home Assistant connection. No sensor data goes to thir
 - [Live notifications](https://github.com/dimatx/kiosk-satellite-live-notifications) — rotating entity updates on dashboards and screensavers
 - [Uptime card](https://github.com/dimatx/kiosk-satellite-uptime-card) — monitor status at a glance
 - [Door card](https://github.com/dimatx/kiosk-satellite-door-card) — door and lock status at a glance
+- [Vehicle card](https://github.com/dimatx/kiosk-satellite-vehicle-card) — battery, charging and controls for your car
+- [Battery card](https://github.com/dimatx/kiosk-satellite-battery-card) — low and critical batteries at a glance
 
 ## License
 
